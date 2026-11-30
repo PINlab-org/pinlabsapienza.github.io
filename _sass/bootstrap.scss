@@ -81,6 +81,19 @@ p {
   left: 0;
 }
 
+// Collapsed (mobile) menu: links stack and would span the full row,
+// so shrink them to their text so the active underline matches the label.
+@include media-breakpoint-down(xs) {
+  .site-header .navbar-nav .nav-link {
+    display: inline-block;
+  }
+
+  .site-header .nav-link-active::after {
+    right: 0;
+    left: 0;
+  }
+}
+
 .img-cover {
   max-height: 250px;
   width: 100%;
