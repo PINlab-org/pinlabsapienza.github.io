@@ -370,7 +370,41 @@ p {
   color: #4e0e20;
 }
 
+// Projects page is rendered by jekyll-scholar inside <ol class="bibliography">:
+// make the list itself the grid and drop items that produced no card.
+.projects-grid {
+  display: block;
+}
+
+.projects-grid > ol.bibliography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-grid > ol.bibliography > li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.projects-grid > ol.bibliography > li > .project-card {
+  flex: 1 1 auto;
+}
+
+.projects-grid > ol.bibliography > li:not(:has(.project-card)) {
+  display: none;
+}
+
 @media (max-width: 575px) {
+  .projects-grid > ol.bibliography {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;

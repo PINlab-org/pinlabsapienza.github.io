@@ -1,0 +1,30 @@
+{%- comment -%}
+  Resolves a bibliography entry's `website` field.
+  Sets: website_href (empty if there is no usable link), website_external,
+  website_page (the local project page, if internal).
+  An internal website (e.g. `hmu`) only counts if that page exists on the site.
+{%- endcomment -%}
+{%- assign website_href = "" -%}
+{%- assign website_external = false -%}
+{%- assign website_page = nil -%}
+{%- assign _website = include.entry.website | strip -%}
+{%- if _website != "" -%}
+  {%- if _website contains "://" -%}
+    {%- assign website_href = _website -%}
+    {%- assign website_external = true -%}
+  {%- else -%}
+    {%- assign _name = _website | remove_first: "/" | remove: ".html" -%}
+    {%- assign _url_html = "/" | append: _name | append: ".html" -%}
+    {%- assign _url_bare = "/" | append: _name -%}
+    {%- assign _url_dir = "/" | append: _name | append: "/" -%}
+    {%- for _p in site.pages -%}
+      {%- if _p.url == _url_html or _p.url == _url_bare or _p.url == _url_dir -%}
+        {%- assign website_page = _p -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if website_page -%}
+      {%- assign website_href = _url_bare | relative_url -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

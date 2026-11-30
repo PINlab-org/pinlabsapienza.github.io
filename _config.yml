@@ -88,6 +88,7 @@ filtered_bibtex_keywords: [
     poster,
     slides,
     website,
+    teaser,
   ] # Filter out certain bibtex entry keywords used internally from the bib output
 
 academicons:

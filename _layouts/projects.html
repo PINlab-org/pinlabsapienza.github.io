@@ -2,32 +2,10 @@
 layout: page
 ---
 
+{%- comment -%}
+  Generated from _bibliography/publications.bib: every entry with a `website`
+  field gets a card (newest first). Internal websites without a page are skipped.
+{%- endcomment -%}
 <section class="projects-grid" aria-label="Projects">
-  {% for _ in site.data.projects %}
-    {% assign project = _.project %}
-    <article class="project-card">
-      <a class="project-card-image" href="{{ project.webpage | relative_url }}" aria-label="Open {{ project.title }}">
-        {% if project.image %}
-          <img src="{{ project.image.path | prepend: '/assets/img/projects/' | relative_url }}" alt="{{ project.image.alt | default: project.title }}">
-        {% else %}
-          <span class="project-card-placeholder" aria-hidden="true">PINlab</span>
-        {% endif %}
-      </a>
-      <div class="project-card-body">
-        <div class="project-card-meta">
-          {% if project.event %}
-            {% if project.citekey %}
-              <a href="{{ '/publications' | relative_url }}#{{ project.citekey }}">{{ project.event }}</a>
-            {% else %}
-              <span>{{ project.event }}</span>
-            {% endif %}
-          {% endif %}
-          <time datetime="{{ project.date }}">{{ project.date }}</time>
-        </div>
-        <h2><a href="{{ project.webpage | relative_url }}">{{ project.title }}</a></h2>
-        <p class="project-card-authors">{{ project.authors }}</p>
-        <a class="project-card-link" href="{{ project.webpage | relative_url }}">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
-    </article>
-  {% endfor %}
+  {% bibliography --query @*[website] --template projectcard %}
 </section>

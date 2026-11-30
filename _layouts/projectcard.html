@@ -1,0 +1,53 @@
+---
+---
+{%- include entry-website.html entry=entry -%}
+{%- if website_href != "" -%}
+  {%- if website_external -%}{%- assign ext = ' target="_blank" rel="noopener"' -%}{%- else -%}{%- assign ext = '' -%}{%- endif -%}
+
+  {%- comment -%} Teaser: bib `teaser` field, else the project page's `teaser` front matter. {%- endcomment -%}
+  {%- assign teaser = "" -%}
+  {%- assign teaser_alt = entry.title -%}
+  {%- if entry.teaser -%}
+    {%- if entry.teaser contains "://" -%}
+      {%- assign teaser = entry.teaser -%}
+    {%- else -%}
+      {%- assign teaser = entry.teaser | prepend: "/assets/img/projects/" | relative_url -%}
+    {%- endif -%}
+  {%- elsif website_page and website_page.teaser -%}
+    {%- assign teaser = website_page.teaser | relative_url -%}
+    {%- if website_page.teaser_alt -%}{%- assign teaser_alt = website_page.teaser_alt -%}{%- endif -%}
+  {%- endif -%}
+
+  {%- assign event = entry.abbr -%}
+  {%- unless event -%}
+    {%- if entry.type == "article" -%}{%- assign event = entry.journal -%}
+    {%- elsif entry.type == "inproceedings" -%}{%- assign event = entry.booktitle -%}
+    {%- elsif entry.eprint -%}{%- assign event = "arXiv" -%}
+    {%- endif -%}
+  {%- endunless -%}
+
+  {%- capture authors -%}
+    {%- for author in entry.author_array -%}
+      {{ author.first }} {{ author.last }}{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+<article class="project-card">
+  <a class="project-card-image" href="{{ website_href }}"{{ ext }} aria-label="Open {{ entry.title }}">
+    {%- if teaser != "" -%}
+      <img src="{{ teaser }}" alt="{{ teaser_alt | escape }}" loading="lazy">
+    {%- else -%}
+      <span class="project-card-placeholder" aria-hidden="true">PINlab</span>
+    {%- endif -%}
+  </a>
+  <div class="project-card-body">
+    <div class="project-card-meta">
+      {%- if event %}<a href="{{ '/publications' | relative_url }}#{{ entry.key }}">{{ event }}</a>{% endif -%}
+      <time datetime="{{ entry.year }}">{{ entry.year }}</time>
+    </div>
+    <h2><a href="{{ website_href }}"{{ ext }}>{{ entry.title }}</a></h2>
+    <p class="project-card-authors">{{ authors | strip }}</p>
+    <a class="project-card-link" href="{{ website_href }}"{{ ext }}>View project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</article>
+{%- endif -%}

@@ -24,11 +24,12 @@
       {% endif %}
     {% endif %}
     {% if entry.code %}<a class="publication-action" href="{{ entry.code }}" target="_blank" rel="noopener">Code</a>{% endif %}
-    {% if entry.website %}
-      {% if entry.website contains '://' %}
-        <a class="publication-action" href="{{ entry.website }}" target="_blank" rel="noopener">Website</a>
+    {% include entry-website.html entry=entry %}
+    {% if website_href != "" %}
+      {% if website_external %}
+        <a class="publication-action" href="{{ website_href }}" target="_blank" rel="noopener">Website</a>
       {% else %}
-        <a class="publication-action" href="{{ entry.website | relative_url }}">Website</a>
+        <a class="publication-action" href="{{ website_href }}">Website</a>
       {% endif %}
     {% endif %}
     {% if entry.html %}<a class="publication-action" href="{{ entry.html }}" target="_blank" rel="noopener">HTML</a>{% endif %}

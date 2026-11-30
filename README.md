@@ -32,7 +32,7 @@ Do not edit `_site/`; Jekyll regenerates it from the source files.
 | --- | --- |
 | `_config.yml` | Site metadata, enabled sections, publication ordering and citation settings |
 | `_data/people.yml` | People shown on the People page |
-| `_data/projects.yml` | Cards shown on the Projects page |
+| `_layouts/projectcard.html` | Projects-page card, generated from every `.bib` entry with `website` |
 | `_bibliography/publications.bib` | Publication metadata and project/publication links |
 | `*.md` in the repository root | Home, section pages and individual project pages |
 | `_layouts/academic-project.html` | Shared academic project-page structure |
@@ -188,11 +188,12 @@ names and conflicting identifiers rather than relying only on the rendered page.
 
 ## Add a project website connected to a paper
 
-A connected project uses the **same citation key in three places**:
+A connected project uses the **same citation key in two places**:
 
 1. The paper in `_bibliography/publications.bib`.
 2. The project page's `citekey` front-matter field.
-3. The project card's `citekey` in `_data/projects.yml`.
+
+The Projects-page card is generated automatically from the `.bib` entry.
 
 The bibliography is the source of truth for the visible project title, authors,
 venue, year, paper/code buttons, abstract and citation.
@@ -259,37 +260,27 @@ project Markdown file. `_layouts/hmu.html` and `_layouts/video-unlearning.html`
 are examples. Keep citation metadata in the bibliography rather than embedding
 another citation in the specialized layout.
 
-### 3. Add the Projects-page card
+### 3. Projects-page card (automatic)
 
-Add an item to `_data/projects.yml`:
+Every `.bib` entry with a `website` field gets a card on the Projects page,
+newest first. Nothing else needs editing:
 
-```yaml
-- project:
-    title: An Example Conference Paper
-    authors: Jane Doe, Mario Rossi
-    event: Example Conference
-    date: 2026
-    citekey: doe2026example
-    image:
-      path: example-project/teaser.jpg
-      alt: Overview of the proposed method
-    webpage: example-project
-```
-
-For card images, `path` is relative to `assets/img/projects/`. `webpage` must
-match the Markdown filename without `.md`, and `citekey` must exactly match the
-BibTeX key, including capitalization. The event on the card then links directly
-to the corresponding entry on the Publications page.
-
-The card currently stores its display title, authors, event and date in YAML, so
-keep those fields synchronized with the bibliography when publication metadata
-changes.
+- **Title, authors, year** come from the entry.
+- **Event label** comes from `abbr` (e.g. `abbr = {CVPR}`); without it, the
+  journal/booktitle is used.
+- **Image** comes from the `teaser` field (path relative to
+  `assets/img/projects/`, or a full URL), otherwise from the project page's
+  `teaser` front matter, otherwise a PINlab placeholder.
+- An internal `website` (e.g. `website = {hmu}`) must match an existing page;
+  if it doesn't, neither the card nor the Website button is shown.
+- An external `website` (full URL) opens in a new tab. Add a `teaser` for it,
+  since there is no local page to take one from.
 
 ## Modify an existing project
 
 - Change citation metadata, links or the abstract in
   `_bibliography/publications.bib`.
-- Change card text or its teaser in `_data/projects.yml`.
+- Change the card's event label with `abbr` or its image with `teaser` in the `.bib` entry.
 - Change project-specific content in the corresponding root Markdown file or
   specialized layout.
 - Keep the same `citekey` everywhere. If a key changes, update the bibliography,
